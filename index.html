@@ -1,0 +1,771 @@
+<title>Prasad Patil Portfolio</title>
+<meta name="claude:search" content="Interactive architecture student portfolio laid out like a set of drafting sheets. It covers a highway amenities project built around a jigsaw puzzle form, a luxury resort inspired by Italian countryside houses, and a set of residential working drawings. Visitors hover a crosshair over a blueprint grid, click numbered pins on a site plan, browse drawing sheets in a zoomable viewer, step through a construction drawing sequence and see a football section. Has a light vellum theme and a dark blueprint theme.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout concept: the site is a stack of drafting sheets. Each section has a title block, a drawn grid and real project data. Maroon comes from the football jersey, yellow from the Pit Stop signage. */
+:root{
+  --paper:#EDF0F2; --paper-2:#E2E8EC; --card:#F8FAFB; --ink:#101C26; --ink-2:#43515D; --line:#B3BFC8;
+  --accent:#8C1D3B; --on-accent:#FFFFFF; --signal:#F2B705; --on-signal:#101C26;
+  --grid:rgba(16,28,38,.06); --grid-major:rgba(16,28,38,.13); --shadow:0 22px 44px -26px rgba(16,28,38,.5);
+  --f-display:'Big Shoulders Display','Arial Narrow','Impact',sans-serif;
+  --f-body:'Instrument Sans',system-ui,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1200px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0A1B2B; --paper-2:#0E2437; --card:#112B40; --ink:#E8F1F8; --ink-2:#9DB4C6; --line:#2A4A62;
+    --accent:#FF7A97; --on-accent:#0A1B2B; --signal:#FFC72C; --on-signal:#0A1B2B;
+    --grid:rgba(140,190,230,.08); --grid-major:rgba(140,190,230,.17); --shadow:0 22px 44px -26px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0A1B2B; --paper-2:#0E2437; --card:#112B40; --ink:#E8F1F8; --ink-2:#9DB4C6; --line:#2A4A62;
+  --accent:#FF7A97; --on-accent:#0A1B2B; --signal:#FFC72C; --on-signal:#0A1B2B;
+  --grid:rgba(140,190,230,.08); --grid-major:rgba(140,190,230,.17); --shadow:0 22px 44px -26px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+html.lb-open{overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,9vw,112px);border-top:1px solid var(--line)}
+.band.alt{background:var(--paper-2)}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow b{color:var(--accent);font-weight:500}
+.h2{font-family:var(--f-display);font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(46px,8vw,104px);letter-spacing:.005em;text-wrap:balance}
+.h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.4vw,38px);line-height:1;letter-spacing:.01em}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:60ch;color:var(--ink-2)}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
+
+/* header */
+.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:900;font-size:24px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.brand svg{width:28px;height:28px;flex:none}
+.nav{display:flex;gap:4px;order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin-inline:-6px;padding-inline:6px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:2px;color:var(--ink-2)}
+.nav a:hover{color:var(--ink);background:var(--paper-2)}
+.actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 0 rgba(31,164,99,.6);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(31,164,99,0)}100%{box-shadow:0 0 0 0 rgba(31,164,99,0)}}
+.tbtn{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:2px;display:inline-flex;gap:8px;align-items:center}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.progress{position:absolute;left:0;right:0;bottom:-2px;height:3px;pointer-events:none}
+.progress i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--accent)}
+.progress svg{position:absolute;bottom:-4px;left:calc(var(--p,0)*(100% - 14px));width:14px;height:14px}
+@media (min-width:980px){.nav{order:0;width:auto;margin:0;padding:0}.site .wrap{flex-wrap:nowrap}.actions{margin-left:auto}}
+@media (max-width:520px){.pill .long{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,72px) 0}
+.hero canvas{position:absolute;inset:0;z-index:0;touch-action:pan-y}
+.hero .wrap{position:relative;z-index:1;pointer-events:none}
+.hero .wrap > *{pointer-events:auto}
+.hero-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:center}
+.hero-grid > div{min-width:0}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}}
+.hero h1{font-family:var(--f-display);font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(54px,8.2vw,124px);letter-spacing:-.005em;margin-top:14px;min-width:0;overflow-wrap:anywhere}
+.hero h1 span{display:block}
+.hero h1 .last{color:var(--accent)}
+.hero .lede{margin-top:22px}
+.hero .small{margin-top:10px;font-size:15.5px;color:var(--ink-2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:14px 20px;border:2px solid var(--ink);border-radius:2px;background:transparent;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{box-shadow:4px 4px 0 var(--ink)}
+.piece-wrap{display:grid;place-items:center;perspective:900px;padding:8px}
+.piece{width:min(100%,520px);height:auto;touch-action:none;cursor:grab;transition:transform .7s cubic-bezier(.2,1.5,.4,1);filter:drop-shadow(0 20px 22px rgba(0,0,0,.25));overflow:visible}
+.piece.drag{cursor:grabbing;transition:none}
+.hint{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:center;margin-top:8px}
+.tblock{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink);background:var(--card);font-family:var(--f-mono)}
+.tblock div{padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.tblock small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.tblock b{display:block;font-weight:500;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.tblock .w2{grid-column:span 2}
+@media (min-width:760px){.tblock{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.scale{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:8px 0 14px}
+
+/* work index */
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.pcard{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--accent)}
+.pcard .ph{aspect-ratio:16/10;overflow:hidden;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pcard:hover img{transform:scale(1.05)}
+.pcard .pb{padding:18px 18px 20px;display:grid;gap:8px;flex:1;align-content:start}
+.pcard .tag{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.pcard p{color:var(--ink-2);font-size:15.5px}
+.pcard .go{margin-top:6px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+
+/* project */
+.proj-head{display:grid;gap:10px;margin-bottom:clamp(26px,4vw,44px)}
+.proj-title{font-family:var(--f-display);font-weight:900;text-transform:uppercase;line-height:.86;font-size:clamp(64px,13vw,168px)}
+.proj-title em{font-style:normal;color:var(--accent)}
+.proj-sub{font-size:clamp(18px,2vw,24px);color:var(--ink-2);max-width:48ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;padding:6px 12px;border:1px solid var(--line);background:var(--card);border-radius:2px}
+.chip b{font-weight:500;color:var(--accent)}
+.story{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:clamp(28px,4vw,44px)}
+.story h4{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.story p{color:var(--ink-2);font-size:16.5px}
+.sub{margin-top:clamp(48px,7vw,84px);display:grid;gap:8px;margin-bottom:22px}
+.sub p{color:var(--ink-2);max-width:62ch}
+.frame{position:relative;border:1px solid var(--ink);background:var(--card);padding:8px}
+.frame button.zoom{display:block;width:100%;padding:0;border:0;background:none;position:relative}
+.frame img{width:100%;height:auto}
+.frame .cap{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:8px 2px 0}
+.model{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:820px){.model{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.model .big{grid-row:span 2}}
+.model .frame{padding:6px}
+
+/* site plan explorer */
+.explorer{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:980px){.explorer{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.plan{position:relative;border:1px solid var(--ink);line-height:0;background:#E8C9A6}
+.plan img{width:100%;height:auto}
+.pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--accent);background:rgba(255,255,255,.0);padding:0;transition:transform .15s,background .15s;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.pin:hover,.pin:focus-visible{transform:scale(1.25);background:rgba(255,255,255,.5)}
+.pin[aria-pressed="true"]{background:var(--accent);transform:scale(1.35);z-index:2}
+.pin[aria-pressed="true"]::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--accent);animation:ring 1.6s infinite}
+@keyframes ring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.info{border:1px solid var(--ink);background:var(--card);padding:18px 20px;display:grid;gap:6px;min-height:132px}
+.info .no{font-family:var(--f-display);font-weight:900;font-size:56px;line-height:.8;color:var(--accent)}
+.info h4{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1}
+.info p{color:var(--ink-2);font-size:16px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px}
+.legend button{display:flex;gap:10px;align-items:baseline;text-align:left;padding:8px 10px;border:1px solid var(--line);background:var(--card);border-radius:2px;font-size:14px;line-height:1.25;min-width:0}
+.legend button b{font-family:var(--f-mono);font-weight:500;color:var(--accent);min-width:1.6em}
+.legend button:hover{border-color:var(--accent)}
+.legend button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.legend button[aria-pressed="true"] b{color:var(--signal)}
+.zones{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.zones span{display:inline-flex;gap:7px;align-items:center}
+.zones i{width:14px;height:10px;border:1px solid rgba(0,0,0,.35)}
+
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
+.tabs button{flex:none;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line);background:var(--card);border-radius:2px}
+.tabs button:hover{border-color:var(--accent)}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.panel{margin-top:14px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr);border:1px solid var(--ink);background:var(--card);padding:clamp(16px,3vw,28px)}
+@media (min-width:860px){.panel{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.panel h4{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.6vw,56px);line-height:.9}
+.panel .kind{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.panel p{color:var(--ink-2);margin-top:12px}
+.thumbs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.thumb{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--paper);text-align:left;border-radius:2px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.thumb:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow)}
+.thumb img{width:100%;height:auto;aspect-ratio:1.414;object-fit:cover;background:var(--paper-2)}
+.thumb span{display:block;padding:8px 10px 10px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-2);line-height:1.35}
+.sheets{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+
+/* working drawings */
+.stepper{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:980px){.stepper{grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:start}}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+@media (min-width:980px){.steps{flex-direction:column;overflow:visible}}
+.steps button{flex:none;text-align:left;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;padding:12px 14px;border:1px solid var(--line);background:var(--card);border-radius:2px;display:flex;gap:10px;align-items:baseline}
+.steps button b{color:var(--accent);font-weight:500}
+.steps button:hover{border-color:var(--accent)}
+.steps button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.steps button[aria-selected="true"] b{color:var(--signal)}
+.stage .frame img{aspect-ratio:1.414;object-fit:contain;background:#fff}
+.stage .frame img.fade{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.stage .note{margin-top:14px;display:grid;gap:4px}
+.stage .note h4{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1}
+.stage .note p{color:var(--ink-2);max-width:70ch}
+.fsi{margin-top:clamp(28px,4vw,44px);border:1px solid var(--ink);background:var(--card);padding:clamp(18px,3vw,28px);display:grid;gap:18px}
+.fsi-nums{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.fsi-nums div{border-left:3px solid var(--accent);padding-left:12px}
+.fsi-nums small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.fsi-nums b{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,4.4vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.fsi-nums b span{font-size:.5em;font-weight:800;margin-left:3px}
+.bar{height:34px;border:1px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:59.26%;background:var(--accent)}
+.bar-l{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:12px;color:var(--ink-2);margin-top:6px;flex-wrap:wrap}
+
+/* pitch */
+.pitch-grid{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr);align-items:center}
+@media (min-width:900px){.pitch-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.pitch-grid p{color:var(--ink-2);margin-top:16px;max-width:54ch}
+.sfd{width:100%;max-width:520px;height:auto;margin-top:24px;border:1px solid var(--line);background:var(--card);padding:6px}
+.sfd text{font-family:var(--f-mono);font-size:11px;fill:var(--ink-2)}
+.carousel{position:relative}
+.scroller{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.scroller::-webkit-scrollbar{display:none}
+.slide{flex:0 0 auto;scroll-snap-align:center;margin:0;min-width:0}
+.slide button{display:block;padding:0;border:1px solid var(--ink);background:var(--card);padding:6px}
+.slide img{height:clamp(300px,52vw,520px);width:auto;max-width:82vw;object-fit:cover}
+.slide figcaption{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-top:8px}
+.arrows{display:flex;gap:8px;margin-top:14px}
+.arrows button{width:46px;height:46px;border:1px solid var(--ink);background:var(--card);border-radius:2px;font-size:20px;line-height:1}
+.arrows button:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+/* bring */
+.bring{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border:1px solid var(--ink);background:var(--card)}
+.bring li{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.bring h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1}
+.bring p{color:var(--ink-2);font-size:15.5px}
+
+/* contact */
+.contact-card{display:grid;gap:12px;margin-top:28px;max-width:640px}
+.crow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.crow .val{flex:1 1 260px;min-width:0;border:2px solid var(--ink);background:var(--card);padding:14px 16px;font-family:var(--f-mono);font-size:clamp(14px,2.2vw,17px);overflow-wrap:anywhere;user-select:all}
+.crow .val small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);user-select:none}
+.copy{flex:none;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:0 18px;border:2px solid var(--ink);background:var(--signal);color:var(--on-signal);border-radius:2px;min-height:48px}
+.copy:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.foot{padding-block:28px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--ink-2)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,14,22,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color:#E8F1F8}
+.lb[hidden]{display:none}
+.lb-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.lb-bar h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(20px,3vw,28px);line-height:1.05;min-width:0}
+.lb-bar .count{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:#9DB4C6;white-space:nowrap}
+.lb button{border:1px solid #3B5A73;background:#10283B;color:#E8F1F8;border-radius:2px;padding:10px 14px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.lb button:hover{border-color:var(--signal)}
+.lb-stage{overflow:auto;display:grid;place-items:center;padding:0 max(8px,env(safe-area-inset-left,0px));cursor:zoom-in;-webkit-overflow-scrolling:touch}
+.lb-stage.zoom{cursor:zoom-out;place-items:start}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff}
+.lb-stage.zoom img{max-width:none;max-height:none;width:230%}
+.lb-nav{display:flex;gap:10px;justify-content:center;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.lb-nav span{font-family:var(--f-mono);font-size:12px;color:#9DB4C6}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Prasad Patil, back to top">
+      <svg viewBox="22 6 72 72" aria-hidden="true"><path d="M25,25 H42 A10 10 0 1 1 58 25 H75 V42 A10 10 0 1 1 75 58 V75 H58 A10 10 0 1 0 42 75 H25 V58 A10 10 0 1 0 25 42 V25 Z" style="fill:var(--signal);stroke:var(--ink);stroke-width:3"/></svg>
+      Prasad Patil
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a><a href="#pit-stop">Pit Stop</a><a href="#serenita">Serenita</a><a href="#drawings">Drawings</a><a href="#pitch">Football</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <span class="pill"><span class="dot"></span><span>Open to <span class="long">architecture </span>internships</span></span>
+      <button class="tbtn" id="theme" type="button" aria-pressed="false" title="Switch between vellum and blueprint"><i></i><span>Blueprint</span></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i><svg viewBox="22 6 72 72"><path d="M25,25 H42 A10 10 0 1 1 58 25 H75 V42 A10 10 0 1 1 75 58 V75 H58 A10 10 0 1 0 42 75 H25 V58 A10 10 0 1 0 25 42 V25 Z" style="fill:var(--signal);stroke:var(--ink);stroke-width:4"/></svg></div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Architecture portfolio <b>/</b> 2026</p>
+        <h1><span>Prasad</span><span>Anilkumar</span><span class="last">Patil</span></h1>
+        <p class="lede">Third-year architecture student at DY Patil School of Architecture, Kolhapur. Three projects follow, taken from a first concept word to centerline plans and area statements.</p>
+        <p class="small">I'm looking for an architecture internship.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See the work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="piece-wrap" id="pieceWrap">
+        <svg class="piece" id="piece" viewBox="22 6 72 72" role="img" aria-label="SketchUp model of the Pit Stop site cut into a jigsaw piece">
+          <defs><clipPath id="pz"><path d="M25,25 H42 A10 10 0 1 1 58 25 H75 V42 A10 10 0 1 1 75 58 V75 H58 A10 10 0 1 0 42 75 H25 V58 A10 10 0 1 0 25 42 V25 Z"/></clipPath></defs>
+          <image href="img/su-1.jpg" x="25" y="9" width="66" height="66" preserveAspectRatio="xMaxYMid slice" clip-path="url(#pz)"/>
+          <path d="M25,25 H42 A10 10 0 1 1 58 25 H75 V42 A10 10 0 1 1 75 58 V75 H58 A10 10 0 1 0 42 75 H25 V58 A10 10 0 1 0 25 42 V25 Z" fill="none" style="stroke:var(--signal)" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <p class="hint">Drag the piece. It snaps back.</p>
+      </div>
+    </div>
+    <div class="tblock" role="list" aria-label="About me">
+      <div class="w2" role="listitem"><small>Name</small><b>Prasad Anilkumar Patil</b></div>
+      <div class="w2" role="listitem"><small>School</small><b>DY Patil School of Architecture</b></div>
+      <div role="listitem"><small>Year</small><b>Third year</b></div>
+      <div role="listitem"><small>Outside</small><b>Fitness, football</b></div>
+      <div class="w2" role="listitem"><small>Tools in these projects</small><b>SketchUp, AutoCAD</b></div>
+      <div class="w2" role="listitem"><small>Looking for</small><b>Architecture internship</b></div>
+      <div class="w2" role="listitem"><small>Based in</small><b>Kolhapur, Maharashtra</b></div>
+    </div>
+    <p class="scale">Move your cursor over the grid. Readout at scale 1:50.</p>
+  </div>
+</section>
+
+<section class="band alt" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Selected work <b>/</b> 33 sheets</p>
+      <h2 class="h2">Three projects, one process</h2>
+      <p class="lede">Open a project to explore its plans. Tap any sheet to read it at full size and zoom in.</p>
+    </div>
+    <div class="cards">
+      <a class="pcard" href="#pit-stop">
+        <div class="ph"><img src="img/su-2.jpg" alt="SketchUp view down the arrival road toward the fountain and puzzle-signed buildings" loading="lazy" width="1499" height="736"></div>
+        <div class="pb"><div class="tag"><span>Design V, third year</span><span>14 sheets</span></div>
+          <h3 class="h3">The Pit Stop</h3>
+          <p>Highway side amenities that take their form from a jigsaw puzzle.</p>
+          <span class="go">Explore the site plan</span></div>
+      </a>
+      <a class="pcard" href="#serenita">
+        <div class="ph"><img src="img/se-cover.jpg" alt="Render of a two-storey stone and stucco villa with a pool" loading="lazy" width="765" height="606"></div>
+        <div class="pb"><div class="tag"><span>Design IV, second year</span><span>12 sheets</span></div>
+          <h3 class="h3">Serenita</h3>
+          <p>A luxury resort drawn after Italian countryside houses: stone, arches and sloping roofs.</p>
+          <span class="go">Browse the units</span></div>
+      </a>
+      <a class="pcard" href="#drawings">
+        <div class="ph"><img src="img/wd-7.jpg" alt="Layout plan sheet with floor plans, section and area statement" loading="lazy" width="1900" height="1342"></div>
+        <div class="pb"><div class="tag"><span>Working drawings, third year</span><span>7 sheets</span></div>
+          <h3 class="h3">G+1 house</h3>
+          <p>A residence taken from centerline plan to approval sheet, with the FSI worked out.</p>
+          <span class="go">Step through the drawings</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pit-stop">
+  <div class="wrap">
+    <header class="proj-head">
+      <p class="eyebrow">Design V <b>/</b> Third year <b>/</b> Highway side amenities</p>
+      <h2 class="proj-title">The Pit <em>Stop</em></h2>
+      <p class="proj-sub">Get a refuel. A rest stop shaped like a jigsaw puzzle, with five buildings that each play a different piece.</p>
+      <div class="facts">
+        <span class="chip">Concept word <b>leisure</b></span>
+        <span class="chip">Form <b>jigsaw puzzle</b></span>
+        <span class="chip"><b>5</b> buildings</span>
+        <span class="chip"><b>14</b> site elements</span>
+        <span class="chip">Models in <b>SketchUp</b></span>
+      </div>
+    </header>
+
+    <div class="model" id="model"></div>
+
+    <div class="story">
+      <div><h4>Concept</h4><p>I started with words connected to the brief and landed on leisure. A traveller coming off a long stretch of highway wants one thing, a proper pause.</p></div>
+      <div><h4>Form</h4><p>Leisure led me to an activity. I wanted one that suits the widest range of visitors, and a jigsaw puzzle is played and enjoyed by almost everyone.</p></div>
+      <div><h4>Use of the shape</h4><p>The puzzle's curves opened up real features. The outward curves make good viewpoints, and the hollowed ones suit entries and seat-outs.</p></div>
+      <div><h4>Key feature</h4><p>Puzzle-shaped fixed tinted glass brings in light, and a louvered strip above each window handles ventilation. The form reaches eye level, so the puzzle is read from the ground and not only from the plan.</p></div>
+    </div>
+
+    <div class="sub">
+      <h3 class="h3">Explore the site</h3>
+      <p>Tap a pin on the plan, or pick an item from the list. The service road runs along the bottom edge of the site.</p>
+    </div>
+    <div class="explorer">
+      <div>
+        <div class="plan" id="plan">
+          <img src="img/ps-plan.jpg" alt="Colour site plan of the Pit Stop with numbered buildings, parking, water body and petrol pump" width="1307" height="1089" loading="lazy">
+        </div>
+        <div class="zones" aria-label="Zoning colours">
+          <span><i style="background:#555D66"></i>Parking</span><span><i style="background:#8AA02F"></i>Public</span><span><i style="background:#D62B3A"></i>Private</span><span><i style="background:#2672C4"></i>Semi private</span><span><i style="background:#F59A1E"></i>Petrol pump</span>
+        </div>
+      </div>
+      <div>
+        <div class="info" id="planInfo" aria-live="polite"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="h3">Five buildings, five pieces</h3>
+      <p>Each building carries its own puzzle-piece sign. Choose one to read what it does and open its sheets.</p>
+    </div>
+    <div class="tabs" role="tablist" id="psTabs" aria-label="Pit Stop buildings"></div>
+    <div class="panel" id="psPanel" role="tabpanel"></div>
+
+    <div class="sub">
+      <h3 class="h3">Services layout</h3>
+      <p>I also drew the services for the whole site: 110, 150 and 250 mm waste pipes, 700 mm manholes, 450 mm inspection chambers, the STP and the light poles.</p>
+    </div>
+    <div class="thumbs" id="psServices" style="max-width:360px"></div>
+
+    <div class="sub">
+      <h3 class="h3">All 14 sheets</h3>
+    </div>
+    <div class="sheets" id="psSheets"></div>
+  </div>
+</section>
+
+<section class="band alt" id="serenita">
+  <div class="wrap">
+    <header class="proj-head">
+      <p class="eyebrow">Design IV <b>/</b> Second year <b>/</b> Luxury resort, Sadlae Madale</p>
+      <h2 class="proj-title">Serenita</h2>
+      <p class="proj-sub">Where luxury meets serenity. A resort whose elevations borrow from Italian countryside houses.</p>
+      <div class="facts">
+        <span class="chip">Cues <b>stone, sloping roofs, arched windows</b></span>
+        <span class="chip">Roads <b>9 m main, 6 m side</b></span>
+        <span class="chip">View <b>valley and sunset, west side</b></span>
+        <span class="chip">Cladding <b>stone</b></span>
+        <span class="chip">Roof <b>stone-coated sheet</b></span>
+      </div>
+    </header>
+
+    <div class="pitch-grid" style="align-items:start">
+      <figure class="frame"><button class="zoom" type="button" data-lb="se:8" aria-label="Open the villa elevations and 3D sheet"><img src="img/se-cover.jpg" alt="Render of a two-storey stone and stucco villa with pool deck" width="765" height="606" loading="lazy"></button><figcaption class="cap">Villa, rendered view</figcaption></figure>
+      <div class="story" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+        <div><h4>Context</h4><p>The resort sits in Sadlae Madale, a region that gives it fine surroundings and nature. Stone elements, sloping roofs and arched windows carry the Italian countryside character across every building.</p></div>
+        <div><h4>Site</h4><p>The plot gets plenty of unobstructed sunlight and a valley view to the west, which also frames the sunset. Entries come off the 9 m main road and the 6 m road.</p></div>
+        <div><h4>Zoning</h4><p>Buildings are split into private, accommodation and public zones so the resort runs with privacy, view and function as its first priorities.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="h3">Start with the idea</h3>
+      <p>The concept sheet and the site plan, both open at full size.</p>
+    </div>
+    <div class="thumbs" id="seIntro" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),420px))"></div>
+
+    <div class="sub">
+      <h3 class="h3">Unit explorer</h3>
+      <p>Five unit types, from the dormitory to the staff quarters on stilts.</p>
+    </div>
+    <div class="tabs" role="tablist" id="seTabs" aria-label="Serenita unit types"></div>
+    <div class="panel" id="sePanel" role="tabpanel"></div>
+
+    <div class="sub"><h3 class="h3">All 12 sheets</h3></div>
+    <div class="sheets" id="seSheets"></div>
+  </div>
+</section>
+
+<section class="band" id="drawings">
+  <div class="wrap">
+    <header class="proj-head">
+      <p class="eyebrow">Working drawings <b>/</b> Third year <b>/</b> G+1 house, 383.05 m&sup2; plot</p>
+      <h2 class="proj-title">Build it <em>in order</em></h2>
+      <p class="proj-sub">Seven sheets in the order a house gets built. Pick a step to see the drawing and what it fixes.</p>
+    </header>
+    <div class="stepper">
+      <div class="steps" id="steps" role="tablist" aria-label="Drawing sequence"></div>
+      <div class="stage">
+        <figure class="frame"><button class="zoom" type="button" id="stageBtn" aria-label="Open this drawing at full size"><img id="stageImg" src="img/wd-1.jpg" alt="" width="1900" height="1342"></button><figcaption class="cap" id="stageCap"></figcaption></figure>
+        <div class="note" id="stageNote" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="fsi" id="fsi">
+      <div>
+        <p class="eyebrow">Area statement <b>/</b> from the approval sheet</p>
+      </div>
+      <div class="fsi-nums">
+        <div><small>Plot area</small><b>383.05<span>m&sup2;</span></b></div>
+        <div><small>Built-up, two floors</small><b>249.68<span>m&sup2;</span></b></div>
+        <div><small>FSI consumed</small><b>0.65</b></div>
+        <div><small>FSI permissible</small><b>1.10</b></div>
+      </div>
+      <div>
+        <div class="bar" role="img" aria-label="249.68 square metres built of 421.35 permissible, 59 percent"><i id="fsiBar"></i></div>
+        <div class="bar-l"><span>Ground 123.68 + first 126.00 = 249.68 m&sup2; used</span><span>421.35 m&sup2; allowed, 171.67 m&sup2; left</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="pitch">
+  <div class="wrap">
+    <div class="pitch-grid">
+      <div>
+        <p class="eyebrow">Outside the studio <b>/</b> Football and fitness</p>
+        <h2 class="h2" style="margin-top:14px">Shear Force 2025/26</h2>
+        <p>In structures, shear force is the load that tries to slice a beam in two. It is also the name of the football tournament our team won in 2025/26.</p>
+        <p>Football and training keep me sharp for long studio weeks, and playing in a squad is practice for working in a team.</p>
+        <svg class="sfd" viewBox="0 0 360 176" role="img" aria-label="Shear force diagram of a simply supported beam with a central point load">
+          <path d="M30 46H330" style="stroke:var(--ink)" stroke-width="5" fill="none"/>
+          <path d="M30 52l-10 16h20zM330 52l-10 16h20z" style="fill:var(--ink)"/>
+          <path d="M180 8v30" style="stroke:var(--accent)" stroke-width="3" fill="none"/><path d="M172 30l8 10 8-10z" style="fill:var(--accent)"/>
+          <text x="188" y="18">P</text>
+          <path d="M30 118H330" style="stroke:var(--line)" stroke-width="1" fill="none"/>
+          <path id="sfdLine" pathLength="1" d="M30 118V88H180V148H330V118" style="stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 16%,transparent)" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="84" y="80">+ P/2</text><text x="236" y="166">- P/2</text>
+          <text x="30" y="108" style="fill:var(--ink-2)">Shear force diagram</text>
+        </svg>
+      </div>
+      <div class="carousel">
+        <div class="scroller" id="scroller" tabindex="0" aria-label="Photos from Shear Force 2025/26"></div>
+        <div class="arrows"><button type="button" id="prev" aria-label="Previous photo">&larr;</button><button type="button" id="next" aria-label="Next photo">&rarr;</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bring">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What I bring to an office</p>
+      <h2 class="h2">On the drawing board</h2>
+    </div>
+    <ul class="bring">
+      <li><h3>Drawings that read</h3><p>Centerline, excavation, beam, floor plan, section and elevation sheets with dimensions and door and window schedules.</p></li>
+      <li><h3>Idea to 3D</h3><p>A concept diagram, a SketchUp model and rendered views for every project, so a client sees the idea before the drawings.</p></li>
+      <li><h3>Site thinking</h3><p>Zoning, arrival, parking and services layouts for sites that hold several buildings at once.</p></li>
+      <li><h3>Numbers</h3><p>Area statements and FSI. 249.68 m&sup2; built on a 383.05 m&sup2; plot, 0.65 used against 1.10 allowed.</p></li>
+      <li><h3>Team player</h3><p>Part of the squad that won Shear Force 2025/26, and used to showing up for training.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact <b>/</b> Internship enquiries</p>
+    <h2 class="h2" style="margin-top:14px">Let's build something</h2>
+    <p class="lede" style="margin-top:18px">I'm looking for an architecture internship. Write or call, and I'll share full-size sheets or models whenever you need them.</p>
+    <div class="contact-card">
+      <div class="crow"><div class="val" id="mail"><small>Email</small>patilprasad7790@gmail.com</div><button class="copy" type="button" data-copy="mail">Copy</button></div>
+      <div class="crow"><div class="val" id="tel"><small>Phone</small>+91 87675 75516</div><button class="copy" type="button" data-copy="tel">Copy</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Prasad Anilkumar Patil</span><span>DY Patil School of Architecture, Kolhapur</span><span>Portfolio 2026</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Drawing viewer" hidden>
+  <div class="lb-bar"><h3 id="lbTitle"></h3><span class="count" id="lbCount"></span><button type="button" id="lbClose">Close</button></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="lb-nav"><button type="button" id="lbPrev">Previous</button><span>Click the sheet to zoom. Arrow keys to move on, Esc to close.</span><button type="button" id="lbNext">Next</button></div>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- data ---------- */
+  function mk(prefix,pages,titles){return pages.map(function(n){return {full:'img/'+prefix+'-'+n+'.jpg',thumb:'img/'+prefix+'-'+n+'-t.jpg',title:titles[n]}})}
+  var PS_T={2:'Concept, form and key feature',3:'Site plan and zoning',4:'Food court plan',5:'Services layout',6:'Food court elevations, sections and 3D',7:'Recreational area plan',8:'Recreational area elevations and 3D',9:'Admin office plan',10:'Admin office elevations and 3D',11:'Dormitory plan',12:'Dormitory elevations and 3D',13:'Double occupancy, first floor plan',14:'Entrance and driver facility plan',15:'The Retreat elevations, sections and 3D'};
+  var SE_T={2:'Concept sheet',3:'Site plan',4:'Dormitory plan and sections',5:'Dormitory elevations and 3D',6:'Double occupancy, cottage unit',7:'Double occupancy, stacked unit',8:'Villa 3D views',9:'Villa plans and sections',10:'Villa elevations and 3D',11:'Staff quarters plans',12:'Staff quarters sections',13:'Staff quarters elevations and 3D'};
+  var WD_T={1:'Centerline plan',2:'Excavation plan',3:'Ground and plinth beam plan',4:'First floor plan',5:'Ground floor plan',6:'Section and elevation',7:'Layout plan and area statement'};
+  var SETS={
+    ps:mk('ps',[2,3,4,5,6,7,8,9,10,11,12,13,14,15],PS_T),
+    se:mk('se',[2,3,4,5,6,7,8,9,10,11,12,13],SE_T),
+    wd:mk('wd',[1,2,3,5,4,6,7],WD_T),
+    su:[{full:'img/su-1.jpg',thumb:'img/su-1-t.jpg',title:'SketchUp model, site from above'},{full:'img/su-2.jpg',thumb:'img/su-2-t.jpg',title:'SketchUp model, arrival road and fountain'},{full:'img/su-3.jpg',thumb:'img/su-3-t.jpg',title:'SketchUp model, fountain court and signs'}],
+    fb:[{full:'img/fb-1.jpg',thumb:'img/fb-1-t.jpg',title:'Shear Force 2025/26, trophy day'},{full:'img/fb-2.jpg',thumb:'img/fb-2-t.jpg',title:'Shear Force 2025/26, teammates'},{full:'img/fb-3.jpg',thumb:'img/fb-3-t.jpg',title:'Shear Force 2025/26, the full squad'}]
+  };
+  var psIdx=function(p){return p-2}, seIdx=function(p){return p-2};
+
+  /* ---------- helpers ---------- */
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function thumb(setName,i,label){
+    var s=SETS[setName][i];var b=el('button','thumb');b.type='button';b.setAttribute('data-lb',setName+':'+i);
+    b.innerHTML='<img src="'+s.thumb+'" alt="" loading="lazy" width="640" height="452"><span>'+(label||s.title)+'</span>';return b}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  /* ---------- theme ---------- */
+  var root=document.documentElement,tbtn=$('#theme');
+  function isDark(){var a=root.getAttribute('data-theme');if(a)return a==='dark';return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches}
+  function syncTheme(){tbtn.setAttribute('aria-pressed',isDark()?'true':'false');tbtn.querySelector('span').textContent=isDark()?'Vellum':'Blueprint';drawGrid()}
+  try{var saved=localStorage.getItem('pp-theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
+  tbtn.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('pp-theme',n)}catch(e){}syncTheme()});
+  if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',syncTheme)}
+
+  /* ---------- hero grid canvas ---------- */
+  var hero=$('#hero'),cv=$('#grid'),ctx=cv.getContext('2d'),W=0,H=0,dpr=1,mx=null,my=null,raf=0;
+  function cssv(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+  function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  function sizeGrid(){var r=hero.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';if(mx===null){mx=W*.62;my=H*.3}drawGrid()}
+  function drawGrid(){
+    raf=0;if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    var minor=24,major=120,x,y;ctx.lineWidth=1;
+    ctx.strokeStyle=cssv('--grid');ctx.beginPath();
+    for(x=0;x<=W;x+=minor){if(x%major){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H)}}
+    for(y=0;y<=H;y+=minor){if(y%major){ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5)}}
+    ctx.stroke();
+    ctx.strokeStyle=cssv('--grid-major');ctx.beginPath();
+    for(x=0;x<=W;x+=major){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H)}
+    for(y=0;y<=H;y+=major){ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5)}
+    ctx.stroke();
+    var ac=cssv('--accent');ctx.strokeStyle=ac;ctx.setLineDash([7,5]);ctx.beginPath();
+    ctx.moveTo(mx+.5,0);ctx.lineTo(mx+.5,H);ctx.moveTo(0,my+.5);ctx.lineTo(W,my+.5);ctx.stroke();ctx.setLineDash([]);
+    ctx.lineWidth=1.5;ctx.strokeRect(mx-7,my-7,14,14);
+    var mm=13.229,t='X '+fmt(mx*mm)+' mm   Y '+fmt(my*mm)+' mm';
+    ctx.font='500 12px "IBM Plex Mono",monospace';var tw=ctx.measureText(t).width+18,bx=mx+16,by=my+16;
+    if(bx+tw>W-6)bx=mx-16-tw;if(by+26>H-6)by=my-16-26;if(bx<6)bx=6;if(by<6)by=6;
+    ctx.fillStyle=ac;ctx.fillRect(bx,by,tw,25);ctx.fillStyle=cssv('--on-accent');ctx.textBaseline='middle';ctx.fillText(t,bx+9,by+13);
+  }
+  function sched(){if(!raf)raf=requestAnimationFrame(drawGrid)}
+  function pointer(e){var r=hero.getBoundingClientRect();mx=Math.max(0,Math.min(r.width,e.clientX-r.left));my=Math.max(0,Math.min(r.height,e.clientY-r.top));sched()}
+  hero.addEventListener('pointermove',pointer);hero.addEventListener('pointerdown',pointer);
+  if(window.ResizeObserver){new ResizeObserver(sizeGrid).observe(hero)}else{window.addEventListener('resize',sizeGrid)}
+  sizeGrid();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizeGrid);
+
+  /* ---------- draggable puzzle piece ---------- */
+  var piece=$('#piece'),pw=$('#pieceWrap'),dragging=false,sx=0,sy=0;
+  function tilt(e){if(dragging||reduce)return;var r=pw.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;piece.style.transform='rotateY('+(px*14).toFixed(1)+'deg) rotateX('+(-py*14).toFixed(1)+'deg)'}
+  hero.addEventListener('pointermove',tilt);
+  hero.addEventListener('pointerleave',function(){if(!dragging)piece.style.transform=''});
+  piece.addEventListener('pointerdown',function(e){dragging=true;sx=e.clientX;sy=e.clientY;piece.classList.add('drag');piece.setPointerCapture(e.pointerId)});
+  piece.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-sx,dy=e.clientY-sy;piece.style.transform='translate('+dx+'px,'+dy+'px) rotate('+(dx*.06).toFixed(1)+'deg)'});
+  function drop(){if(!dragging)return;dragging=false;piece.classList.remove('drag');piece.style.transform=''}
+  piece.addEventListener('pointerup',drop);piece.addEventListener('pointercancel',drop);
+
+  /* ---------- scroll progress ---------- */
+  var prog=$('.progress'),ticking=false;
+  function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var h=document.documentElement.scrollHeight-window.innerHeight;prog.style.setProperty('--p',h>0?Math.min(1,Math.max(0,window.scrollY/h)).toFixed(4):0);ticking=false})}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* ---------- lightbox ---------- */
+  var lb=$('#lb'),lbImg=$('#lbImg'),lbStage=$('#lbStage'),cur={set:null,i:0},lastFocus=null;
+  function lbRender(){var s=cur.set[cur.i];lbImg.src=s.full;lbImg.alt=s.title;$('#lbTitle').textContent=s.title;$('#lbCount').textContent=(cur.i+1)+' / '+cur.set.length;lbStage.classList.remove('zoom');lbStage.scrollTo(0,0);
+    [cur.i-1,cur.i+1].forEach(function(j){if(cur.set[j]){var im=new Image();im.src=cur.set[j].full}})}
+  function lbOpen(name,i,trigger){cur.set=SETS[name];cur.i=i;lastFocus=trigger||document.activeElement;lbRender();lb.hidden=false;root.classList.add('lb-open');$('#lbClose').focus()}
+  function lbClose(){lb.hidden=true;root.classList.remove('lb-open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function lbStep(d){var n=cur.i+d;if(n<0||n>=cur.set.length)return;cur.i=n;lbRender()}
+  $('#lbClose').addEventListener('click',lbClose);$('#lbPrev').addEventListener('click',function(){lbStep(-1)});$('#lbNext').addEventListener('click',function(){lbStep(1)});
+  lbStage.addEventListener('click',function(){lbStage.classList.toggle('zoom')});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);
+    else if(e.key==='Tab'){var f=$$('button',lb);var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  });
+  document.addEventListener('click',function(e){var t=e.target.closest('[data-lb]');if(!t)return;var p=t.getAttribute('data-lb').split(':');lbOpen(p[0],parseInt(p[1],10),t)});
+
+  /* ---------- Pit Stop: model strip ---------- */
+  (function(){
+    var m=$('#model');
+    [['su',0,'big','Full site from above'],['su',1,'','Arrival road and fountain'],['su',2,'','Fountain court and signs']].forEach(function(r){
+      var f=el('figure','frame '+r[2]);f.innerHTML='<button class="zoom" type="button" data-lb="su:'+r[1]+'" aria-label="Open '+r[3]+'"><img src="'+SETS.su[r[1]].thumb.replace('-t','')+'" alt="SketchUp model: '+r[3]+'" width="1499" height="736" '+(r[1]?'loading="lazy"':'')+'></button><figcaption class="cap">SketchUp / '+r[3]+'</figcaption>';m.appendChild(f)});
+  })();
+
+  /* ---------- Pit Stop: site plan explorer ---------- */
+  (function(){
+    var X0=60,Y0=168,CW=980,CH=817;
+    var ITEMS=[
+      [1,'Four-wheeler parking',322,715,'Car bays sit close to the entry and to the driver facility.'],
+      [2,'Bus parking',383,610,'Dedicated bays for buses.'],
+      [3,'Amphitheater',418,505,'Open-air seating in a circular bowl on the lawn.'],
+      [4,'Food court',510,372,'The main building of the site. People stop here to refuel, refresh and go ahead.'],
+      [5,'Water body',539,508,'A water feature at the heart of the site. The food court, admin office and game zone gather around it.'],
+      [6,'Admin office',654,429,'Least used by the public, so it sits in the middle where one team can manage a large site.'],
+      [7,'Dormitory',658,311,'Four dorm rooms for groups and big families.'],
+      [8,'Driver facility and double occupancy',748,308,'Driver rooms near parking, with luxury double occupancy rooms on the first floor.'],
+      [9,'Accommodation entrance area',740,404,'The entrance building that ties all the accommodation together.'],
+      [10,'Recreational area',609,544,'The game zone and children\'s play area, the most eye-catching building on the site.'],
+      [11,'Motel car parking',872,440,'Parking for guests who stay over.'],
+      [12,'Doctor clinic',544,672,'Basic medical help for travellers on the road.'],
+      [13,'Two-wheeler parking',524,766,'Separate parking for bikes and scooters.'],
+      [14,'Petrol pump',783,786,'The fuel station, zoned as its own area.']
+    ];
+    var plan=$('#plan'),legend=$('#legend'),info=$('#planInfo'),pins=[],btns=[];
+    ITEMS.forEach(function(it,k){
+      var p=el('button','pin');p.type='button';p.style.left=((it[2]-X0)/CW*100).toFixed(2)+'%';p.style.top=((it[3]-Y0)/CH*100).toFixed(2)+'%';
+      p.setAttribute('aria-label',it[0]+', '+it[1]);p.setAttribute('aria-pressed','false');p.addEventListener('click',function(){pick(k)});plan.appendChild(p);pins.push(p);
+      var b=el('button','',"<b>"+(it[0]<10?'0'+it[0]:it[0])+"</b><span>"+esc(it[1])+"</span>");b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){pick(k)});legend.appendChild(b);btns.push(b)});
+    function pick(k){var it=ITEMS[k];pins.forEach(function(p,i){p.setAttribute('aria-pressed',i===k?'true':'false')});btns.forEach(function(b,i){b.setAttribute('aria-pressed',i===k?'true':'false')});
+      info.innerHTML='<div class="no">'+(it[0]<10?'0'+it[0]:it[0])+'</div><h4>'+esc(it[1])+'</h4><p>'+esc(it[4])+'</p>'}
+    pick(3);
+  })();
+
+  /* ---------- tabs helper ---------- */
+  function tabs(listEl,panelEl,items,render,prefix){
+    var btns=items.map(function(it,k){var b=el('button','',esc(it.tab));b.type='button';b.setAttribute('role','tab');b.id=prefix+'-t'+k;b.addEventListener('click',function(){sel(k)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight')sel((k+1)%items.length,true);if(e.key==='ArrowLeft')sel((k+items.length-1)%items.length,true)});listEl.appendChild(b);return b});
+    function sel(k,focus){btns.forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false');b.tabIndex=i===k?0:-1});panelEl.setAttribute('aria-labelledby',prefix+'-t'+k);render(items[k]);if(focus)btns[k].focus()}
+    sel(0)
+  }
+
+  /* ---------- Pit Stop: buildings ---------- */
+  (function(){
+    var P=[
+      {tab:'The Bite Piece',kind:'Food court',text:'The main building of the site, where people stop to refuel, refresh and go ahead. It holds a 12.3 x 9 m food court, a 16 x 17 m restaurant, a coffee shop, retail, four kiosks, washrooms, a baby feeding room and a restaurant kitchen with its own loading platform.',pages:[4,6]},
+      {tab:'The Play Piece',kind:'Game zone',text:'The most eye-catching building in elevation and in function. It pulls kids in and makes the pause more enjoyable, with arcade games, air hockey, physical games, a trampoline and a safe open play area with seat-outs.',pages:[7,8]},
+      {tab:'The Core Piece',kind:'Admin office',text:'Least used by the public, so it sits in the middle of the site where handling a big plot stays easy. Reception, manager and accountant cabins, a conference room, a staff room, surveillance and stores.',pages:[9,10]},
+      {tab:'The Dorm',kind:'Dormitory',text:'Four dorm rooms for groups and big families, planned around good light, ventilation, space and privacy. It stays close to the food court and inside the site for quiet.',pages:[11,12]},
+      {tab:'The Retreat',kind:'Entrance and driver facility',text:'The building that ties the accommodation together. The ground floor holds reception, the driver facility with bedrooms and dining, a car wash and a repair bay beside parking. Luxury double occupancy rooms sit on the first floor around terrace seat-outs.',pages:[14,13,15]}
+    ];
+    tabs($('#psTabs'),$('#psPanel'),P,function(p){
+      var pn=$('#psPanel');pn.innerHTML='';
+      var a=el('div','','<p class="kind">'+esc(p.kind)+'</p><h4>'+esc(p.tab)+'</h4><p>'+esc(p.text)+'</p>');
+      var t=el('div','thumbs');p.pages.forEach(function(n){t.appendChild(thumb('ps',psIdx(n)))});
+      pn.appendChild(a);pn.appendChild(t)},'ps');
+    $('#psServices').appendChild(thumb('ps',psIdx(5)));
+    var sh=$('#psSheets');SETS.ps.forEach(function(s,i){sh.appendChild(thumb('ps',i))});
+  })();
+
+  /* ---------- Serenita ---------- */
+  (function(){
+    var intro=$('#seIntro');intro.appendChild(thumb('se',0));intro.appendChild(thumb('se',1));
+    var U=[
+      {tab:'Dormitory',kind:'Two mirrored blocks',text:'Two mirrored blocks face a shared green. Each has a 6.1 x 5.8 m bedroom with a deck, dry and wet areas, and a 4.5 x 6 m living area at the entrance.',pages:[4,5]},
+      {tab:'Cottage unit',kind:'Double occupancy',text:'A single-storey cottage under a hipped roof with a 7.2 x 6.3 m bedroom, a 4.2 x 3 m bathroom, a vanity and a deck for sitting out.',pages:[6,8]},
+      {tab:'Stacked unit',kind:'Double occupancy',text:'Two floors of mirrored 5.8 x 7.4 m bedrooms around a central stair, each with its own bathroom and deck.',pages:[7,8]},
+      {tab:'Villa',kind:'Private villa with pool',text:'Ground floor: a 7.1 x 6.5 m living and kitchen area, an indoor sit-out, a bedroom and a pool deck. First floor: two bedrooms with decks.',pages:[9,10,8]},
+      {tab:'Staff quarters',kind:'Three floors on stilts',text:'Parking sits under the building. Each of the three residential floors wraps living-and-kitchen units with decks around a 17 x 7 m lobby with a lift and a stair.',pages:[11,12,13]}
+    ];
+    tabs($('#seTabs'),$('#sePanel'),U,function(u){
+      var pn=$('#sePanel');pn.innerHTML='';
+      pn.appendChild(el('div','','<p class="kind">'+esc(u.kind)+'</p><h4>'+esc(u.tab)+'</h4><p>'+esc(u.text)+'</p>'));
+      var t=el('div','thumbs');u.pages.forEach(function(n){t.appendChild(thumb('se',seIdx(n)))});pn.appendChild(t)},'se');
+    var sh=$('#seSheets');SETS.se.forEach(function(s,i){sh.appendChild(thumb('se',i))});
+  })();
+
+  /* ---------- Working drawings stepper ---------- */
+  (function(){
+    var STEPS=[
+      ['Centerline plan','Fixes the grid. 14 columns, C1 to C14, each with its size and a position measured from a reference point on the plot.'],
+      ['Excavation plan','Shows where the ground is dug. Footing pits are dimensioned at 1300 x 1500 mm, with the sunk area for the bathroom marked.'],
+      ['Beam plan','Ties the columns together. Ground beams GB1 to GB15 and plinth beams PB1 to PB14, all 230 mm thick.'],
+      ['Ground floor','Entrance lobby 4.2 x 2.5 m, living room 6.5 x 4.7 m, kitchen and dining 4.7 x 3.7 m, a 4.4 x 4 m bedroom and washroom, plus door and window schedules. Plinth at +0.9 m.'],
+      ['First floor','A 3.7 x 4.7 m indoor sit-out, a second 4.4 x 4 m bedroom with washroom, and a 9.1 x 4.2 m terrace.'],
+      ['Section and elevation','Levels at plinth +0.9 m, first floor +3.9 m and parapet +7.8 m, with the door and window positions carried through.'],
+      ['Layout and area statement','The approval sheet: plans, area diagrams, location and site plan, septic tank and soak pit, rainwater harvesting and compound wall details.']
+    ];
+    var steps=$('#steps'),img=$('#stageImg'),cap=$('#stageCap'),note=$('#stageNote'),btn=$('#stageBtn'),cur=0,bs=[];
+    STEPS.forEach(function(s,k){var b=el('button','','<b>'+(k+1)+'</b><span>'+esc(s[0])+'</span>');b.type='button';b.setAttribute('role','tab');b.addEventListener('click',function(){go(k)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();go((k+1)%STEPS.length,true)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go((k+STEPS.length-1)%STEPS.length,true)}});steps.appendChild(b);bs.push(b)});
+    function go(k,focus){cur=k;bs.forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false');b.tabIndex=i===k?0:-1});
+      var s=SETS.wd[k];img.classList.remove('fade');void img.offsetWidth;img.src=s.full;img.alt=s.title+' sheet';if(!reduce)img.classList.add('fade');
+      cap.textContent='Step '+(k+1)+' of '+STEPS.length+' / '+s.title;
+      note.innerHTML='<h4>'+esc(STEPS[k][0])+'</h4><p>'+esc(STEPS[k][1])+'</p>';btn.setAttribute('data-lb','wd:'+k);if(focus)bs[k].focus()}
+    go(0);
+    if(window.IntersectionObserver&&!reduce){
+      var bar=$('#fsiBar'),done=false;
+      new IntersectionObserver(function(es,ob){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;if(bar.animate)bar.animate([{width:'0%'},{width:'59.26%'}],{duration:1300,easing:'cubic-bezier(.2,.8,.2,1)'});ob.disconnect()}})},{threshold:.5}).observe($('#fsi'))}
+  })();
+
+  /* ---------- shear force diagram draw ---------- */
+  (function(){
+    var line=$('#sfdLine');if(!line||!window.IntersectionObserver||reduce||!line.animate)return;
+    line.style.strokeDasharray='1';
+    new IntersectionObserver(function(es,ob){es.forEach(function(e){if(e.isIntersecting){line.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1800,easing:'ease-out'});ob.disconnect()}})},{threshold:.6}).observe(line)
+  })();
+
+  /* ---------- football carousel ---------- */
+  (function(){
+    var sc=$('#scroller');
+    SETS.fb.forEach(function(s,i){var f=el('figure','slide');f.innerHTML='<button type="button" data-lb="fb:'+i+'" aria-label="Open photo: '+esc(s.title)+'"><img src="'+s.thumb.replace('-t','')+'" alt="'+esc(s.title)+'" '+(i?'loading="lazy" ':'')+'></button><figcaption>'+esc(s.title)+'</figcaption>';sc.appendChild(f)});
+    function by(d){var w=sc.querySelector('.slide');sc.scrollBy({left:d*(w?w.getBoundingClientRect().width+14:300),behavior:reduce?'auto':'smooth'})}
+    $('#prev').addEventListener('click',function(){by(-1)});$('#next').addEventListener('click',function(){by(1)});
+    sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();by(1)}if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}});
+  })();
+
+  /* ---------- copy buttons ---------- */
+  $$('.copy').forEach(function(b){b.addEventListener('click',function(){
+    var box=document.getElementById(b.getAttribute('data-copy')),txt=box.childNodes[box.childNodes.length-1].textContent.trim();
+    function ok(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(box);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';setTimeout(function(){b.textContent='Copy'},1400)}
+    try{navigator.clipboard.writeText(txt).then(ok,fallback)}catch(e){fallback()}
+  })});
+
+  syncTheme();
+})();
+</script>
